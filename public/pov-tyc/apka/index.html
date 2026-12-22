@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070709">
+  <meta name="robots" content="noindex">
+  <title>POV tyč</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='17' fill='%23070709'/%3E%3Ccircle cx='30.5' cy='13.4' r='2.7' fill='%23ca42ea' opacity='0.88'/%3E%3Ccircle cx='30.5' cy='20.6' r='2.7' fill='%239549ff' opacity='0.90'/%3E%3Ccircle cx='26.9' cy='26.9' r='2.7' fill='%235e55ff' opacity='0.93'/%3E%3Ccircle cx='20.6' cy='30.5' r='2.7' fill='%233c80fc' opacity='0.95'/%3E%3Ccircle cx='13.4' cy='30.5' r='2.7' fill='%232ac3f6' opacity='0.97'/%3E%3Ccircle cx='3.5' cy='20.6' r='2.7' fill='%2343ea69' opacity='0.88'/%3E%3Ccircle cx='3.5' cy='13.4' r='2.7' fill='%23b7e446' opacity='0.90'/%3E%3Ccircle cx='7.1' cy='7.1' r='2.7' fill='%23fbc734' opacity='0.93'/%3E%3Ccircle cx='13.4' cy='3.5' r='2.7' fill='%23fe8b3a' opacity='0.95'/%3E%3Ccircle cx='20.6' cy='3.5' r='2.7' fill='%23ff6078' opacity='0.97'/%3E%3Ccircle cx='7.1' cy='26.9' r='2.5' fill='%23fff'/%3E%3Ccircle cx='11.1' cy='22.9' r='2.5' fill='%23fff'/%3E%3Ccircle cx='15.0' cy='19.0' r='2.5' fill='%23fff'/%3E%3Ccircle cx='19.0' cy='15.0' r='2.5' fill='%23fff'/%3E%3Ccircle cx='22.9' cy='11.1' r='2.5' fill='%23fff'/%3E%3Ccircle cx='26.9' cy='7.1' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=7f6ad38e83">
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="7" rx="1.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><rect x="3.5" y="14" width="7" height="7" rx="1.5"/><rect x="13.5" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><circle cx="18.5" cy="8.2" r="2"/><circle cx="18.5" cy="15.8" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="5.5" cy="15.8" r="2"/><circle cx="5.5" cy="8.2" r="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></symbol>
+    <symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 8l10 8.5-5 4.5V3l5 4.5L7 16"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0M6.2 13a8.5 8.5 0 0 1 11.6 0M9.3 16.3a4 4 0 0 1 5.4 0"/><path d="M12 19.5v.1"/></symbol>
+    <symbol id="i-remote" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 12l4.5-4.5"/><path d="M12 3.5v2M3.5 12h2M18.5 12h2"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 15h18M9 9v6M15 9v6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.5M4 12h.5M4 18h.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 7a8 8 0 1 0 11.4 0"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M8 20h12M4.5 15.5l9-9 5 5-8.5 8.5H9z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8h3.5l2-3h6l2 3h3.5v11h-17z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+    <symbol id="i-gif" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M9 10H7v4h2v-2M12 10v4M15 14v-4h3M15 12h2"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="M9 11h6M9 15h4"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V4.5h14V7M12 4.5v15M9 19.5h6"/></symbol>
+    <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 20v-9a7 7 0 0 1 14 0v9l-2.3-1.8-2.3 1.8-2.4-1.8-2.4 1.8-2.3-1.8z"/><path d="M9.5 10.5v1M14.5 10.5v1"/></symbol>
+    <symbol id="i-gyro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="8.5" ry="3.3" transform="rotate(-28 12 12)"/><path d="M12 1.5v3M12 19.5v3"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="i-saber" viewBox="0 0 24 24"><path d="M17.5 3.5l-9 9"/><path d="M8.5 12.5l3 3"/><path d="M6 14l4 4M4.5 19.5l3-3"/></symbol>
+    <symbol id="i-scene" viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M6 14v4M11 8v10M16 11v7"/><circle cx="11" cy="5.5" r="1.5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.8.6-1 1.3-1 2H9.5c0-.7-.2-1.4-1-2z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+    <symbol id="i-start" viewBox="0 0 24 24"><path d="M18 5l-9 7 9 7zM6 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.500 2"/></symbol>
+    <symbol id="i-dark" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.8.6-1 1.3-1 2H9.5c0-.7-.2-1.4-1-2zM4 3l16 16"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6a1.5 1.5 0 0 1 3 0v5M11 10.5V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6.5c-3 0-4.300-1.500-5.500-4L4 13.500a1.400 1.400 0 0 1 2.400-1.400L8 14"/></symbol>
+  </svg>
+
+  <header class="bar">
+    <a class="brand" href="#editor" aria-label="POV tyč, editor">
+      <svg class="logo" stroke="none" viewBox="0 0 34 34" aria-hidden="true"><circle cx="30.4" cy="10.2" r="1.8" fill="#e040de" opacity="0.73"/><circle cx="31.8" cy="14.7" r="1.8" fill="#c043f0" opacity="0.76"/><circle cx="31.8" cy="19.3" r="1.8" fill="#a047ff" opacity="0.79"/><circle cx="30.4" cy="23.8" r="1.8" fill="#7f4eff" opacity="0.82"/><circle cx="27.6" cy="27.6" r="1.8" fill="#5e55ff" opacity="0.85"/><circle cx="23.8" cy="30.4" r="1.8" fill="#4366fe" opacity="0.88"/><circle cx="19.3" cy="31.8" r="1.8" fill="#398efa" opacity="0.91"/><circle cx="14.7" cy="31.8" r="1.8" fill="#2eb6f7" opacity="0.94"/><circle cx="10.2" cy="30.4" r="1.8" fill="#2ad2e1" opacity="0.97"/><circle cx="3.6" cy="23.8" r="1.8" fill="#31e682" opacity="0.73"/><circle cx="2.2" cy="19.3" r="1.8" fill="#5ae962" opacity="0.76"/><circle cx="2.2" cy="14.7" r="1.8" fill="#a0e64d" opacity="0.79"/><circle cx="3.6" cy="10.2" r="1.8" fill="#e6e238" opacity="0.82"/><circle cx="6.4" cy="6.4" r="1.8" fill="#fbc734" opacity="0.85"/><circle cx="10.2" cy="3.6" r="1.8" fill="#fda338" opacity="0.88"/><circle cx="14.7" cy="2.2" r="1.8" fill="#ff7f3c" opacity="0.91"/><circle cx="19.3" cy="2.2" r="1.8" fill="#ff6767" opacity="0.94"/><circle cx="23.8" cy="3.6" r="1.8" fill="#ff529a" opacity="0.97"/><circle cx="6.4" cy="27.6" r="1.75" fill="#fff"/><circle cx="9.2" cy="24.8" r="1.75" fill="#fff"/><circle cx="12.1" cy="21.9" r="1.75" fill="#fff"/><circle cx="14.9" cy="19.1" r="1.75" fill="#fff"/><circle cx="19.1" cy="14.9" r="1.75" fill="#fff"/><circle cx="21.9" cy="12.1" r="1.75" fill="#fff"/><circle cx="24.8" cy="9.2" r="1.75" fill="#fff"/><circle cx="27.6" cy="6.4" r="1.75" fill="#fff"/></svg>
+      <h1 id="devName">POV tyč</h1>
+    </a>
+    <span class="page-title" id="pageTitle"></span>
+    <button type="button" class="conn" id="conn" data-state="none" title="Připojení k tyči"><i></i><span id="connText" role="status">Připojit tyč</span></button>
+    <button type="button" class="acc" id="accBtn" data-state="local" title="Přihlášení a ukládání" aria-label="Přihlášení a ukládání"><svg><use href="#i-user"/></svg><i></i></button>
+  </header>
+
+  <main id="main">
+    <div class="need" id="need" hidden>
+      <div><strong id="needTitle">Tyč není připojená</strong><p id="needText"></p></div>
+      <button type="button" class="btn primary" id="needBtn"><svg><use href="#i-bt"/></svg>Připojit tyč</button>
+    </div>
+
+    <section class="screen" id="s-editor" data-tab="editor">
+      <div class="ed-top">
+    <button type="button" class="ed-scene" id="edScene" title="Scény: přepnout, nová, jméno a popis">
+      <small>Scéna</small><b id="edName">…</b><svg><use href="#i-down"/></svg>
+    </button>
+    <button type="button" class="ico" id="edUndo" title="Zpět (Ctrl+Z)" aria-label="Vrátit změnu" disabled><svg><use href="#i-undo"/></svg></button>
+    <button type="button" class="ico" id="edRedo" title="Znovu (Ctrl+Y)" aria-label="Zopakovat změnu" disabled><svg><use href="#i-redo"/></svg></button>
+    <span class="ed-save" id="edSave" role="status"></span>
+    <span class="ed-dev" id="edDev" role="status"></span>
+    <button type="button" class="btn primary" id="edLoad" disabled><svg><use href="#i-remote"/></svg><span>Nahrát do tyče</span></button>
+  </div>
+      <div class="ed-main">
+    <aside class="ed-lib" aria-label="Co jde dát na osu">
+      <div class="seg" id="libTabs">
+        <button type="button" data-v="style" aria-pressed="true">Styly</button>
+        <button type="button" data-v="shot" aria-pressed="false">Efekty</button>
+        <button type="button" data-v="move" aria-pressed="false">Pohyby</button>
+      </div>
+      <p class="hint" id="libHint"></p>
+      <input type="text" id="libFind" placeholder="Najít…" aria-label="Najít" autocomplete="off">
+      <div class="chips" id="libFilter"></div>
+      <div class="lib-list" id="libList"></div>
+    </aside>
+
+    <section class="ed-stage" aria-label="Náhled scény">
+      <div class="ed-view">
+        <canvas id="edView"></canvas>
+        <div class="ed-now" id="edNow"></div>
+        <div class="stage-note" id="edNote" hidden></div>
+      </div>
+      <div class="ed-play">
+        <button type="button" class="ico" id="edStart" title="Na začátek (Home)" aria-label="Na začátek"><svg><use href="#i-start"/></svg></button>
+        <button type="button" class="ed-playbtn" id="edPlay" title="Přehrát (mezerník)" aria-label="Přehrát"><svg><use href="#i-play"/></svg></button>
+        <span class="ed-time" id="edTime"></span>
+        <div class="ed-trig" id="edTrig"></div>
+      </div>
+    </section>
+
+    <aside class="ed-insp" id="edInsp" aria-label="Nastavení vybraného"></aside>
+  </div>
+      <section class="ed-line" aria-label="Časová osa">
+    <div class="line-head">
+      <b>Časová osa</b><span class="hint" id="lineHint"></span>
+      <button type="button" class="ico" id="lineOut" title="Oddálit" aria-label="Oddálit"><svg><use href="#i-minus"/></svg></button>
+      <button type="button" class="ico" id="lineIn" title="Přiblížit" aria-label="Přiblížit"><svg><use href="#i-plus"/></svg></button>
+      <button type="button" class="chip" id="lineFit">Celá</button>
+    </div>
+    <div class="line-scroll" id="lineScroll"><div class="line-in" id="lineBox">
+      <div class="line-ruler" id="lineRuler"></div>
+      <div class="row row-style" id="rowStyle"><span class="row-name">Styl</span></div>
+      <div class="row row-shot" id="rowShot"><span class="row-name">Efekty</span></div>
+      <div id="rowMoves" aria-label="Pohyby: co který pohyb udělá v které části"></div>
+      <div class="line-drop" id="lineDrop" hidden></div>
+      <div class="line-play" id="lineHead"><i></i></div>
+    </div></div>
+  </section>
+      <div class="ed-wait" id="edWait"><p id="edWaitText">Otevírám knihovnu…</p></div>
+    </section>
+
+    <section class="screen split" id="s-knihovna" data-tab="knihovna" hidden>
+      <div class="col-main">
+        <div class="lib-head">
+          <h2>Scény</h2>
+          <button type="button" class="btn primary" id="libNewScene"><svg><use href="#i-plus"/></svg>Nová scéna</button>
+        </div>
+        <ul class="lib-scenes" id="libScenes"></ul>
+        <p class="empty" id="libNoScenes" hidden>Zatím tu žádná scéna není.</p>
+
+        <div class="lib-head">
+          <h2>Obrázky</h2>
+          <button type="button" class="btn" id="libNewPicture"><svg><use href="#i-plus"/></svg>Nový obrázek</button>
+        </div>
+        <div class="lib-pictures" id="libPictures"></div>
+        <p class="empty" id="libNoPictures" hidden>Zatím tu žádný obrázek není.</p>
+      </div>
+
+      <div class="col-side">
+        <div class="card" id="libStick">
+          <h2>V tyči</h2>
+          <div id="libStickOff">
+            <p class="hint">Připoj tyč a uvidíš, co v ní je. Odsud ji pak můžeš uklidit nebo z ní všechno stáhnout do knihovny.</p>
+            <button type="button" class="btn wide" id="libConnect"><svg><use href="#i-bt"/></svg>Připojit tyč</button>
+          </div>
+          <div id="libStickOn" hidden>
+            <button type="button" class="btn wide" id="libTake"><svg><use href="#i-download"/></svg>Stáhnout všechno do knihovny</button>
+            <p class="hint">Nic v knihovně nepřepíše. Co se jmenuje stejně a je jiné, dostane číslo.</p>
+            <div class="usage"><div class="usage-bar"><i id="libUsage"></i></div><span id="libUsageText"></span></div>
+            <h3>Scény v tyči</h3>
+            <ul class="files" id="libStickScenes"></ul>
+            <h3>Obrázky v tyči</h3>
+            <ul class="files" id="libStickFiles"></ul>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Představení ze souboru</h2>
+          <p class="hint">Scéna uložená do souboru, třeba z apky v tyči. Načte se jako nová.</p>
+          <button type="button" class="btn wide" id="libImport"><svg><use href="#i-upload"/></svg>Načíst ze souboru</button>
+          <input type="file" id="libImportFile" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen split" id="s-ovladac" data-tab="ovladac">
+      <div class="col-main">
+      <div class="stage stage-hero">
+        <canvas id="rView" aria-label="Náhled toho, co tyč právě hraje"></canvas>
+        <div class="stage-note" id="rNote" hidden></div>
+      </div>
+      </div>
+      <div class="col-side">
+      <div class="now">
+        <span class="badge" id="rIdx">–</span>
+        <strong id="rName">—</strong>
+        <span class="mode" id="rMode"></span>
+      </div>
+      <div class="pair">
+        <button type="button" class="big" id="rPrev"><svg><use href="#i-prev"/></svg>Předchozí</button>
+        <button type="button" class="big" id="rNext">Další<svg><use href="#i-next"/></svg></button>
+      </div>
+      <button type="button" class="big wide dark" id="rBlack" aria-pressed="false"><svg><use href="#i-power"/></svg><span>Zhasnout</span></button>
+      <label class="slider">
+        <span>Jas <output id="rBriOut">–</output></span>
+        <input type="range" id="rBri" min="0" max="100" step="1" value="50">
+      </label>
+      <div class="card" id="rScenes" hidden>
+        <h2>Scény v tyči</h2>
+        <div class="chips" id="rSceneList"></div>
+        <p class="scene-about" id="rSceneAbout" hidden></p>
+        <p class="hint">Klepnutím ji tyč začne hrát od začátku. Další do ní nahraješ z <a href="#knihovna">Knihovny</a>.</p>
+      </div>
+
+      <div class="card gauge">
+        <svg viewBox="0 0 220 128" class="gauge-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="gGrad" x1="0" x2="1">
+              <stop offset="0" stop-color="#ff3ccd"/><stop offset=".2" stop-color="#a546ff"/><stop offset=".4" stop-color="#465aff"/><stop offset=".6" stop-color="#28cdf5"/><stop offset=".8" stop-color="#32eb6e"/><stop offset="1" stop-color="#fae132"/>
+            </linearGradient>
+            <mask id="gMask" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="128"><path id="gArc" d="M24 112 A86 86 0 0 1 196 112" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></mask>
+          </defs>
+          <path class="g-track" d="M24 112 A86 86 0 0 1 196 112"/>
+          <g class="g-lit"><path class="g-val" mask="url(#gMask)" d="M24 112 A86 86 0 0 1 196 112"/></g>
+          <circle class="g-rec" id="gRec" cx="24" cy="112" r="5"/>
+          <text class="g-tick" x="24" y="127">0</text><text class="g-tick" x="110" y="15">3</text><text class="g-tick" x="196" y="127">6</text>
+          <text class="g-num" id="gNum" x="110" y="96">0,0</text>
+          <text class="g-unit" x="110" y="116">ot/s</text>
+        </svg>
+        <div class="gauge-side">
+          <div><span>ot/min</span><b id="gRpm">0</b></div>
+          <div><span>rekord</span><b id="gMax">0,0</b></div>
+          <div><span>otáček</span><b id="gRevs">0</b></div>
+          <div><span>točení</span><b id="gTime">0:00</b></div>
+        </div>
+      </div>
+      <p class="hint" id="rPower"></p>
+      <div class="pair">
+        <button type="button" class="btn" id="rPaint"><svg><use href="#i-bulb"/></svg>Light painting 2 s</button>
+        <button type="button" class="btn" id="rLiveOff" hidden>Ukončit živý obraz</button>
+      </div>
+      </div>
+    </section>
+    <section class="screen moves" id="s-pohyby" data-tab="pohyby" hidden>
+      <div class="card">
+        <h2>Naučit nový pohyb</h2>
+        <p class="hint">Dělej, co ukazuje seznam, splněné kroky se odškrtnou. Tyč celá zeleně = můžeš, bílé bliknutí = pohyb uložený, 3× zeleně = naučeno, červeně = znovu.</p>
+        <label class="field"><span>Jméno pohybu</span><input type="text" id="mvName" maxlength="32" placeholder="např. švih nahoru" autocomplete="off"></label>
+        <ol class="learn-steps" id="mvSteps"></ol>
+        <p class="cal-now" id="mvLearnNow" role="status"></p>
+        <div class="pair">
+          <button type="button" class="btn primary" id="mvLearn">Učit</button>
+          <button type="button" class="btn ghost" id="mvCancel" hidden>Zrušit učení</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Pohyby z událostí</h2>
+        <p class="hint">Pohyb poskládaný ze základních událostí: co přijde po čem a nejvýš za jak dlouho. Tyč ho pozná podle pořadí, výška, rychlost ani náklon nevadí. Krok může splnit víc událostí (nebo). Co má pohyb spustit, nastavíš v <a href="#editor">Editoru scén</a>.</p>
+        <ul class="seqs" id="mvSeqs"></ul>
+        <p class="cal-now" id="mvSeqNow" role="status"></p>
+        <div class="seq-foot">
+          <button type="button" class="btn ghost" id="mvAddSeq"><svg><use href="#i-plus"/></svg>Přidat pohyb</button>
+          <button type="button" class="btn ghost" id="mvSeqTry" aria-pressed="false"><svg><use href="#i-play"/></svg><span>Vyzkoušet</span></button>
+          <button type="button" class="btn ghost" id="mvSeqBuiltins"><svg><use href="#i-undo"/></svg>Vrátit vestavěné</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Citlivost pohybů</h2>
+        <p class="hint">Události, které tyč pozná sama bez učení. Víc = pozná i slabší pohyb, ale častěji se splete. Vypnutou nepozná vůbec, ani jako krok pohybu (třeba Cuknutí nahoru a zpět). Log dole ukazuje u každé, kolikrát přesáhla práh.</p>
+        <ul class="sens-list" id="mvSens"></ul>
+      </div>
+      <div class="card">
+        <h2>Naučené pohyby</h2>
+        <ul class="gestures" id="mvGestures"></ul>
+        <p class="hint">Tolerance: čím vyšší, tím ochotněji tyč pohyb pozná, a tím častěji se splete. Log dole ukazuje, jak daleko byl každý pohyb (pozná ho, když je vzdálenost pod tolerancí).</p>
+      </div>
+      <div class="card">
+        <h2>Co tyč poznala</h2>
+        <ol class="mv-log" id="mvLog"></ol>
+      </div>
+    </section>
+    <section class="screen settings" id="s-nastaveni" data-tab="nastaveni" hidden>
+      <form id="setForm" novalidate autocomplete="off">
+        <fieldset>
+          <legend>Jas a baterie</legend>
+          <label class="slider"><span>Jas <output data-out="brightness"></output></span><input type="range" data-path="brightness" min="0" max="100" step="1"></label>
+          <label class="slider"><span>Proudový limit <output data-out="maxCurrentMa"></output></span><input type="range" data-path="maxCurrentMa" min="100" max="5000" step="50"></label>
+          <p class="hint">Shield 18650 dá zhruba 1 A. Výchozí 800 mA, tyč při překročení jas sama sníží.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Když se netočí</legend>
+          <label class="field"><span>Efekt</span>
+            <select data-path="idle.effect"><option value="candle">Svíčka</option><option value="off">Nic, zhasnuto</option><option value="picture">Obraz, svítí dál</option></select>
+          </label>
+          <label class="slider" id="sCandle"><span>Jas svíčky <output data-out="idle.brightness"></output></span><input type="range" data-path="idle.brightness" min="0" max="100" step="1"></label>
+          <label class="switch"><span>Číslo položky po přepnutí</span><input type="checkbox" data-path="idle.itemDots"></label>
+          <p class="hint">Po přepnutí v klidu se 1,5 s ukáže, kolikátá položka playlistu to je: tolik bílých teček svítí od středu.</p>
+          <label class="field"><span>Uspat po minutách (0 = nikdy)</span><input type="number" data-path="idle.sleepMin" min="0" max="120" inputmode="numeric"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Kalibrace</legend>
+          <div class="pair">
+            <a class="btn" href="#kalibrace">Kalibrovat tyč</a>
+            <button type="button" class="btn ghost" id="sForget">Smazat kalibraci</button>
+          </div>
+          <p class="hint">Kalibrace tě provede barvami na tyči: položit, postavit, roztočit. Pak už nemusíš ladit osu, směr ani pootočení ručně.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Statistiky</legend>
+          <dl class="kv" id="sStats"></dl>
+          <button type="button" class="btn ghost" id="sResetStats">Vynulovat</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Wi-Fi</legend>
+          <h3>Domácí Wi-Fi</h3>
+          <label class="field"><span>Síť (nepovinné)</span><input type="text" data-path="wifi.staSsid" maxlength="32" spellcheck="false"></label>
+          <label class="field pw"><span>Heslo</span><input type="password" data-path="wifi.staPassword" maxlength="63" autocomplete="new-password"><button type="button" class="eye" aria-label="Ukázat heslo">ukázat</button></label>
+          <p class="wifiState" id="sStaState" role="status" hidden><i></i><span></span></p>
+          <h3>Vlastní Wi-Fi tyče</h3>
+          <label class="field"><span>Síť</span><input type="text" data-path="wifi.apSsid" maxlength="32" spellcheck="false"></label>
+          <label class="field pw"><span>Heslo</span><input type="password" data-path="wifi.apPassword" maxlength="63" autocomplete="new-password"><button type="button" class="eye" aria-label="Ukázat heslo">ukázat</button></label>
+          <p class="hint" id="sWifiHint">Hvězdičky = heslo je nastavené a zůstane. Heslo tyče: 8 až 63 znaků, nebo prázdné (bez hesla).</p>
+          <h3>Pojmenování</h3>
+          <label class="field"><span>Jméno tyče</span><input type="text" data-path="name" maxlength="32"></label>
+          <label class="field"><span>Jméno v síti</span><input type="text" data-path="wifi.hostname" maxlength="32" spellcheck="false" autocapitalize="off"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Zařízení</legend>
+          <dl class="kv" id="sDevice"></dl>
+          <div class="pair">
+            <button type="button" class="btn" id="sIdentify">Bliknout 3×</button>
+            <button type="button" class="btn ghost" id="sReboot">Restartovat</button>
+          </div>
+        </fieldset>
+
+        <details class="adv" id="sAdv">
+          <summary><b>Pokročilé</b><span>Pásky, ladění točení, firmware. Běžně sem nemusíš.</span><em id="sSimOn" hidden>Simulované točení je zapnuté</em></summary>
+          <div class="adv-body">
+            <fieldset>
+              <legend>Točení a obraz</legend>
+              <label class="field"><span>Osa točení</span>
+                <select data-path="motion.axis"><option value="auto">automaticky</option><option>x</option><option>-x</option><option>y</option><option>-y</option><option>z</option><option>-z</option></select>
+              </label>
+              <label class="field"><span>Směr čepele</span>
+                <select data-path="motion.blade"><option value="auto">automaticky</option><option>x</option><option>-x</option><option>y</option><option>-y</option><option>z</option><option>-z</option></select>
+              </label>
+              <label class="check"><input type="checkbox" data-path="motion.flip"> Obrátit směr (obraz je zrcadlově)</label>
+              <label class="check"><input type="checkbox" data-path="motion.upright"> Držet obraz vzpřímený</label>
+              <label class="check"><input type="checkbox" data-path="motion.followRoll"> Počítat s protáčením tyče v ruce (od 0.42.0; vypnout = výpočet z 0.41)</label>
+              <label class="check"><input type="checkbox" data-path="motion.swapSides"> Prohodit strany ve weave (když efekt Strany svítí vlevo modře)</label>
+              <label class="slider"><span>Pootočení obrazu <output data-out="motion.angleOffsetDeg"></output></span><input type="range" data-path="motion.angleOffsetDeg" min="-180" max="180" step="1"></label>
+              <div class="field-row">
+                <label class="field"><span>Točí se od (ot/s)</span><input type="number" data-path="motion.minSpinRps" min="0.2" max="3" step="0.1" inputmode="decimal"></label>
+                <label class="field"><span>Bez gyra (ot/s)</span><input type="number" data-path="motion.fallbackRps" min="0" max="10" step="0.05" inputmode="decimal"></label>
+              </div>
+              <label class="field"><span>Doběh točení (ms): když se tyč zpomalí, kreslí ještě tak dlouho, než přepne na klidový efekt</span><input type="number" data-path="motion.spinHoldMs" min="0" max="5000" step="100" inputmode="numeric"></label>
+              <p class="hint"><a href="#gyro">Gyro živě</a>: co gyro právě čte, grafy za posledních 10 s</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>Simulované točení</legend>
+              <label class="slider"><span>Rychlost <output data-out="motion.simRps"></output></span><input type="range" data-path="motion.simRps" min="0" max="1.5" step="0.05"></label>
+              <p class="hint">Tyč kreslí, jako by se točila touhle rychlostí, i když ji držíš v klidu. Na vyzkoušení, jak efekt bliká při pomalém točení. 0 = vypnuto, kreslí podle gyra.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>Pásek a rozložení</legend>
+              <label class="field"><span>Rozložení</span>
+                <select id="sPreset">
+                  <option value="single">1 pásek od ruky ven</option>
+                  <option value="halves">2 pásky, držení uprostřed</option>
+                  <option value="back">Pásek vpředu i vzadu</option>
+                  <option value="full">Celá tyč, 4 pásky</option>
+                  <option value="custom">Vlastní segmenty</option>
+                </select>
+              </label>
+              <label class="field"><span>LED na jeden pásek</span><input type="number" id="sPerStrip" min="1" max="512" inputmode="numeric"></label>
+              <label class="field"><span>LED celkem</span><input type="number" data-path="leds.count" min="1" max="512" inputmode="numeric"></label>
+              <details class="sub">
+                <summary>Segmenty ručně</summary>
+                <div id="sSegs"></div>
+                <button type="button" class="btn ghost" id="sSegAdd"><svg><use href="#i-plus"/></svg>Přidat segment</button>
+                <p class="hint">Posun = první LED segmentu. Úhel 180 = druhá půlka tyče. Obrácený = data jdou od konce. Zadní strana = pásek svítí dozadu.</p>
+              </details>
+              <details class="sub">
+                <summary>Barvy a signál pásku</summary>
+                <label class="field"><span>Pořadí barev</span>
+                  <select data-path="leds.colorOrder"><option>bgr</option><option>rgb</option><option>grb</option><option>gbr</option><option>rbg</option><option>brg</option></select>
+                </label>
+                <label class="field"><span>Hrubý jas pásku (1–31)</span><input type="number" data-path="leds.globalBrightness" min="1" max="31" inputmode="numeric"></label>
+                <label class="field"><span>SPI (MHz)</span><input type="number" data-path="leds.spiMHz" min="1" max="20" inputmode="numeric"></label>
+                <label class="field"><span>Gama</span><input type="number" data-path="gamma" min="1" max="3" step="0.1" inputmode="decimal"></label>
+              </details>
+              <p class="err" data-err="layout"></p>
+            </fieldset>
+
+            <fieldset>
+              <legend>Aktualizace firmwaru</legend>
+              <label class="file-pick"><input type="file" id="sOtaFile" accept=".bin,application/octet-stream"><span class="btn ghost wide" id="sOtaName">Vybrat soubor .bin</span></label>
+              <button type="button" class="btn wide" id="sOta" disabled><svg><use href="#i-upload"/></svg>Nahrát firmware</button>
+            </fieldset>
+
+            <fieldset>
+              <legend>Simulátor</legend>
+              <label class="field" hidden><span>Adresa tyče</span><input type="url" id="sBase" placeholder="stejná jako stránka" inputmode="url" spellcheck="false"></label>
+              <button type="button" class="btn ghost" id="sBaseSave" hidden>Použít</button>
+              <p class="hint"><a href="sim.html">Otevřít simulátor</a>: jak roztočenou tyč uvidí oko nebo foťák.</p>
+            </fieldset>
+          </div>
+        </details>
+      </form>
+
+      <div class="savebar" id="sSaveBar" hidden>
+        <span>Neuložené změny</span>
+        <button type="button" class="btn ghost" id="sDiscard">Zahodit</button>
+        <button type="button" class="btn primary" id="sSave">Uložit</button>
+      </div>
+    </section>
+    <section class="screen" id="s-gyro" data-tab="gyro" hidden>
+      <p class="hint gy-lead">Co gyro v tyči právě čte, 100 vzorků za sekundu. Obraz běží se zpožděním asi čtvrt sekundy, aby byl plynulý. Červené čáry v grafech jsou chvíle, kdy data chyběla nebo tyč brala gyro jako mrtvé. Čárkované značky jsou události, které tyč poznala (švih, ťuk, …, s tím, kolikrát přesáhly práh), žlutě pohyb z událostí přes celou svou délku.</p>
+      <div class="gy-top">
+        <span class="gy-pill" id="gyState">Připojuji…</span>
+        <button type="button" class="btn ghost" id="gyPause">Pauza</button>
+        <button type="button" class="btn ghost" id="gyLevel">Srovnat model</button>
+        <button type="button" class="btn ghost" id="gyReset">Vynulovat počítání</button>
+      </div>
+      <div class="card rec-card">
+        <h2>Nahrát pohyby pro ladění</h2>
+        <p class="hint">Průvodce: 14 pohybů, každý 10× s pauzou, asi 20 minut. Apka si data ukládá do telefonu a na konci je stáhneš jako jeden soubor.</p>
+        <p class="hint" id="recSaved" hidden></p>
+        <button type="button" class="btn primary" id="recOpen">Nahrát pohyby</button>
+      </div>
+      <div class="gy-stats">
+        <div class="gy-stat"><b id="gyFails">–</b><span>chybná čtení gyra</span></div>
+        <div class="gy-stat"><b id="gyLost">–</b><span>výpadky gyra (20 chyb za sebou)</span></div>
+        <div class="gy-stat"><b id="gyDead">–</b><span>chvíle bez dat</span></div>
+        <div class="gy-stat"><b id="gyLoop">–</b><span>smyčka tyče, nejdelší mezera</span></div>
+        <div class="gy-stat"><b id="gyRender">–</b><span>kreslení jednoho sloupce: průměr, nejdelší</span></div>
+        <div class="gy-stat"><b id="gyLag">–</b><span>dotazů za sekundu, odezva</span></div>
+      </div>
+      <div class="gy-grid">
+        <div class="card">
+          <h2>Deska s gyrem <small>jak leží v prostoru</small></h2>
+          <canvas class="gy-board" id="gyBoard" aria-label="3D model desky s gyrem"></canvas>
+          <div class="gy-legend"><span><i class="gx"></i>osa x čipu</span><span><i class="gyc"></i>osa y čipu</span><span><i class="gz"></i>osa z čipu</span></div>
+          <div class="gy-mount">
+            <span>1. Otoč pohled, ať model vidíš ze stejné strany jako skutečnou desku (piny u tebe = piny vpředu). Jde to i tažením po modelu.</span>
+            <button type="button" class="btn ghost" data-view="-1">⟲ pohled</button>
+            <button type="button" class="btn ghost" data-view="1">⟳ pohled</button>
+          </div>
+          <div class="gy-mount">
+            <span>2. Nakloň desku. Když se model nakloní jinam než deska, otoč model vůči čipu:</span>
+            <button type="button" class="btn ghost" data-rot="0">↻ kolem x</button>
+            <button type="button" class="btn ghost" data-rot="1">↻ kolem y</button>
+            <button type="button" class="btn ghost" data-rot="2">↻ kolem z</button>
+            <button type="button" class="btn ghost" id="gyMountReset">Výchozí</button>
+          </div>
+          <p class="hint" id="gyMountTxt"></p>
+          <div class="gy-tilt">
+            <div><b id="gyRoll">–</b><span>sklon na délku</span></div>
+            <div><b id="gyPitch">–</b><span>sklon na šířku</span></div>
+            <div><b id="gyYaw">–</b><span>otočení kolem svislé</span></div>
+          </div>
+          <p class="hint">Náklon bere z tíže, takže drží. Otočení kolem svislé osy jen sčítá gyro a pomalu ujíždí (gyro nemá kompas), „Srovnat model“ ho vrátí na nulu.</p>
+          <p class="hint" id="gyRodTxt"></p>
+        </div>
+        <div class="gy-charts">
+          <div class="card"><h2>Otáčení (gyro) <small id="gyGyroTxt"></small></h2><canvas class="gy-chart" id="gyCGyro" aria-label="Graf otáčení"></canvas>
+            <div class="gy-legend"><span><i class="gx"></i>kolem x</span><span><i class="gyc"></i>kolem y</span><span><i class="gz"></i>kolem z</span><span>stupně za sekundu</span></div></div>
+          <div class="card"><h2>Zrychlení <small id="gyAccTxt"></small></h2><canvas class="gy-chart" id="gyCAcc" aria-label="Graf zrychlení"></canvas>
+            <div class="gy-legend"><span><i class="gx"></i>x</span><span><i class="gyc"></i>y</span><span><i class="gz"></i>z</span><span>g (v klidu ukazuje tíži: 1 g)</span></div></div>
+          <div class="card"><h2>Rychlost točení tyče <small id="gyRpsTxt"></small></h2><canvas class="gy-chart" id="gyCRps" aria-label="Graf rychlosti točení"></canvas>
+            <div class="gy-legend"><span><i class="gp"></i>otáčky za sekundu, jak je počítá tyč</span><span><i class="gpb"></i>tyč se točí a kreslí</span><span><i class="gh"></i>doběh: tyč je už pomalá, ale pořád kreslí (rychlost si nevymýšlí, úhel bere dál z gyra)</span><span>čárkovaně: od kdy se točí, tečkovaně: pod tím běží doběh</span></div>
+            <div class="gy-tune">
+              <label>Točí se od <input type="number" id="gyMinSpin" min="0.2" max="3" step="0.1" inputmode="decimal"> ot/s</label>
+              <label>Doběh <input type="number" id="gyHold" min="0" max="5000" step="100" inputmode="numeric"> ms</label>
+              <button type="button" class="btn ghost" id="gyTuneSave">Uložit do tyče</button>
+            </div></div>
+        </div>
+      </div>
+    </section>
+    <section class="screen" id="s-kalibrace" data-tab="kalibrace" hidden>
+      <div class="card cal">
+        <h2>Kalibrace tyče</h2>
+        <p class="hint">Tyč tě vede barvami: <b class="cal-sky">modrá</b> je nebe, nahoru. <b class="cal-ground">Zelená</b> je zem, dolů. Celá tyč 2× zeleně = krok hotový, 3× zeleně = uloženo, 2× červeně = znovu.</p>
+        <ol class="cal-steps" id="calSteps">
+          <li><b>Opři tyč o zeď</b> modrou půlkou nahoru, pusť ji a zmáčkni Změřit.</li>
+          <li><b>Polož tyč na zem</b> modrými pásky nahoru, zelenými k zemi, pusť ji a zmáčkni Změřit.</li>
+          <li><b>Roztoč tyč.</b> Tyč kreslí krajinu: nebe nahoře, tráva dole, slunce vpravo nahoře. Kruh roste s každou dobrou otáčkou. Po 10 otáčkách přestaň točit, kalibrace se uloží.</li>
+          <li><b>Zkontroluj krajinu.</b> Když nesedí, vyber, co jsi viděl. Tyč obraz opraví a uloží, zatoč znovu a zkontroluj. Šikmý horizont dolaď posuvníkem, taky se ukládá sám. Hotovo kalibraci ukončí.</li>
+        </ol>
+        <div class="cal-track" hidden><i id="calBar"></i></div>
+        <p class="cal-now" id="calNow" hidden></p>
+        <div id="calAnswer" hidden>
+          <div class="cal-views" id="calViews"></div>
+          <p class="cal-picked" id="calPicked" role="status" hidden></p>
+          <label class="slider"><span>Horizont <output id="calOffOut"></output></span><input type="range" id="calOffset" min="-180" max="180" step="1"></label>
+          <div class="pair">
+            <button type="button" class="btn ghost" data-turn="1">↺ o 1°</button>
+            <button type="button" class="btn ghost" data-turn="-1">↻ o 1°</button>
+          </div>
+        </div>
+        <dl class="kv" id="calReport" hidden></dl>
+        <p class="hint" id="calWarn" hidden>Míň než polovina otáček byla dobrá: gyro vypadávalo nebo se nechytilo vzpřímení. Uložené to je i tak, klidně kalibruj znovu.</p>
+        <p class="cal-now" id="calResult"></p>
+        <div class="pair">
+          <button type="button" class="btn primary" id="calStart">Spustit kalibraci</button>
+          <button type="button" class="btn primary" id="calMeasure" hidden>Změřit</button>
+          <button type="button" class="btn primary" id="calSave" hidden>Hotovo</button>
+          <button type="button" class="btn ghost" id="calCancel" hidden>Zrušit</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="sheet" id="scenes" aria-labelledby="scenesTitle">
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <h2 id="scenesTitle">Scény</h2>
+        <button type="button" class="ico" id="scenesClose" aria-label="Zavřít"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <ul class="scene-list" id="sceneList"></ul>
+      <p class="hint" id="sceneCount"></p>
+      <div class="scene-new">
+        <button type="button" class="btn primary" id="newEmpty"><svg><use href="#i-plus"/></svg>Nová prázdná</button>
+        <button type="button" class="btn ghost" id="newStick">Z toho, co je teď v tyči</button>
+        <button type="button" class="btn ghost" id="newShots">Ukázka všech jednorázových efektů</button>
+        <button type="button" class="btn ghost" id="newDuel">Ukázka Souboj</button>
+        <button type="button" class="btn ghost" id="new-halloween">Ukázka Halloweenská noc</button>
+        <button type="button" class="btn ghost" id="new-wizard">Ukázka Čaroděj</button>
+        <button type="button" class="btn ghost" id="new-neon">Ukázka Neon</button>
+        <button type="button" class="btn ghost" id="new-nature">Ukázka Příroda</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="pv" aria-labelledby="pvTitle">
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <div><h2 id="pvTitle"></h2><small id="pvKind"></small></div>
+        <button type="button" class="ico" id="pvClose" aria-label="Zavřít náhled"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="stage">
+        <canvas id="pvView" aria-label="Náhled, jak se to na tyči točí"></canvas>
+        <div class="stage-note" id="pvNote" hidden></div>
+      </div>
+      <p class="hint">Točí se 2,5 otáčky za sekundu, s rozložením a jasem tyče.</p>
+      <div class="pv-color" id="pvBladeRow" hidden>
+        <label class="check"><input type="checkbox" id="pvBladeOwn"> Vlastní barva čepele</label>
+        <input type="color" id="pvBladeColor" value="#005aff" aria-label="Barva čepele">
+      </div>
+      <div class="pv-color" id="pvColorRow" hidden>
+        <label class="check"><input type="checkbox" id="pvOwn"> <span id="pvOwnLabel">Vlastní barva</span></label>
+        <input type="color" id="pvColor" value="#ff6600" aria-label="Barva efektu">
+      </div>
+      <button type="button" class="big wide primary" id="pvAdd"><svg><use href="#i-plus"/></svg>Přidat do scény</button>
+    </div>
+  </dialog>
+  <dialog class="sheet rec" id="rec" aria-labelledby="recTitle">
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <div><h2 id="recTitle">Nahrát pohyby</h2><small id="recSum"></small></div>
+        <button type="button" class="ico" id="recClose" aria-label="Zavřít nahrávání"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="rec-now">
+        <small id="recNo"></small>
+        <h3 id="recLabel"></h3>
+        <p id="recHow"></p>
+        <div class="rec-live">
+          <canvas class="rec-trace" id="recTrace" aria-label="Jak moc se tyč hýbe"></canvas>
+          <div class="rec-count" id="recCount" hidden></div>
+        </div>
+        <div class="rec-info"><span class="gy-pill" id="recState">Připojuji…</span><b id="recReps"></b><span id="recTime"></span></div>
+      </div>
+      <div class="rec-bar">
+        <button type="button" class="big primary" id="recStart">Start</button>
+        <button type="button" class="big primary" id="recDone" hidden>Hotovo</button>
+        <button type="button" class="btn ghost" id="recAgain" hidden>Znovu</button>
+        <button type="button" class="btn ghost" id="recSkip">Přeskočit</button>
+      </div>
+      <p class="hint">Start, odpočet 3-2-1, pak pohyb 10× (pokaždé trochu jinak) s pauzou 2 s v klidu a Hotovo. Čára ukazuje, jak moc se tyč hýbe, nad čárkovanou je pohyb. Konec A je ten, který byl při kalibraci nahoře.</p>
+      <ol class="learn-steps rec-steps" id="recSteps"></ol>
+      <div class="rec-bar">
+        <button type="button" class="btn primary" id="recDownload">Stáhnout nahrávku</button>
+        <button type="button" class="btn danger" id="recClear">Smazat a začít znovu</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="dlgNew" aria-labelledby="newTitle">
+    <div class="sheet-in">
+      <div class="sheet-head"><h2 id="newTitle">Nový obrázek</h2><button type="button" class="ico" data-close aria-label="Zavřít"><svg><use href="#i-close"/></svg></button></div>
+      <div class="new-list" id="newList"></div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet wide-sheet" id="dlgCreate" aria-labelledby="createTitle">
+    <div class="sheet-in">
+      <div class="sheet-head"><h2 id="createTitle"></h2><button type="button" class="ico" data-close aria-label="Zavřít"><svg><use href="#i-close"/></svg></button></div>
+      <section class="screen" id="s-vytvorit" data-tab="vytvorit" hidden>
+      <div class="sources">
+        <label class="src"><input type="file" id="cFile" accept="image/*,video/*,.pov"><svg><use href="#i-image"/></svg>Ze souboru</label>
+        <button type="button" class="src" id="cPasteBtn"><svg><use href="#i-paste"/></svg>Ze schránky</button>
+        <button type="button" class="src" id="cTextBtn"><svg><use href="#i-text"/></svg>Text</button>
+        <button type="button" class="src" id="cDemoBtn"><svg><use href="#i-ghost"/></svg>Ukázky</button>
+      </div>
+      <div class="paste-box" id="cPasteBox" hidden>
+        <div class="paste-target" id="cPasteTarget" contenteditable="true" role="textbox" aria-label="Sem vlož obrázek nebo text" spellcheck="false"></div>
+        <p class="hint">Podrž tu prst a dej <b>Vložit</b>. Na počítači stačí kdekoliv na stránce Ctrl+V.</p>
+      </div>
+      <p class="empty" id="cEmpty">Vyber obrázek, GIF, video nebo fotku, nebo ho vlož ze schránky (Ctrl+V). Apka ho převede na kruh pro tyč a ukáže, jak bude vypadat roztočený.</p>
+
+      <div id="cWork" class="split" hidden>
+        <div class="col-main sticky">
+        <div class="stage">
+          <canvas id="cView" aria-label="Náhled roztočené tyče"></canvas>
+          <div class="stage-note" id="cBusy" hidden></div>
+        </div>
+        <p class="info" id="cInfo"></p>
+        </div>
+
+        <div class="col-side">
+        <div class="card" id="cVideo" hidden>
+          <h2>Úsek videa</h2>
+          <video id="cVideoEl" muted playsinline preload="auto"></video>
+          <label class="slider"><span>Začátek <output id="cStartOut"></output></span><input type="range" id="cStart" min="0" max="1" step="0.1" value="0"></label>
+          <label class="slider"><span>Délka <output id="cLenOut"></output></span><input type="range" id="cLen" min="0.5" max="6" step="0.1" value="2"></label>
+          <div class="seg" id="cFps" role="group" aria-label="Snímků za sekundu">
+            <button type="button" data-v="5">5/s</button><button type="button" data-v="8">8/s</button><button type="button" data-v="12">12/s</button><button type="button" data-v="15">15/s</button>
+          </div>
+          <p class="hint" id="cVidInfo"></p>
+        </div>
+
+        <div class="card" id="cText" hidden>
+          <h2>Text kolem dokola</h2>
+          <label class="field"><span>Text</span><input type="text" id="cTxt" maxlength="60" value="Veselý Halloween" autocomplete="off"></label>
+          <label class="field"><span>Písmo</span>
+            <select id="cFont">
+              <option value="900 {s}px system-ui, sans-serif">Tučné</option>
+              <option value="bold {s}px 'sans-serif-condensed', 'Arial Narrow', sans-serif">Úzké</option>
+              <option value="bold {s}px Georgia, serif">Patkové</option>
+              <option value="bold {s}px cursive">Psací</option>
+              <option value="bold {s}px monospace">Strojové</option>
+            </select>
+          </label>
+          <div class="field-row">
+            <label class="field"><span>Barva</span><input type="color" id="cTxtColor" value="#ff7a1a"></label>
+            <label class="slider grow"><span>Záře <output id="cGlowOut"></output></span><input type="range" id="cGlow" min="0" max="1" step="0.05" value="0.5"></label>
+          </div>
+        </div>
+
+        <div class="card" id="cDemos" hidden>
+          <h2>Ukázky</h2>
+          <div class="chips" id="cDemoList"></div>
+          <p class="hint">Hotové soubory .pov, jdou nahrát tak, jak jsou.</p>
+        </div>
+
+        <div class="card" id="cAdjust">
+          <h2>Úpravy</h2>
+          <div class="seg" id="cMode" role="group" aria-label="Tvar">
+            <button type="button" data-v="disc">Kruh</button>
+            <button type="button" data-v="band">Pás dokola</button>
+          </div>
+          <label class="slider"><span>Zvětšení <output id="cZoomOut"></output></span><input type="range" id="cZoom" min="-1" max="1" step="0.01" value="0"></label>
+          <label class="slider disc-only"><span>Posun do stran <output id="cOffXOut"></output></span><input type="range" id="cOffX" min="-1" max="1" step="0.01" value="0"></label>
+          <label class="slider"><span>Posun nahoru a dolů <output id="cOffYOut"></output></span><input type="range" id="cOffY" min="-1" max="1" step="0.01" value="0"></label>
+          <label class="slider"><span>Otočení <output id="cRotOut"></output></span><input type="range" id="cRot" min="-180" max="180" step="1" value="0"></label>
+          <label class="slider"><span>Díra uprostřed (provázek) <output id="cHoleOut"></output></span><input type="range" id="cHole" min="0" max="0.5" step="0.01" value="0.15"></label>
+          <label class="slider band-only"><span>Kolikrát dokola <output id="cRepOut"></output></span><input type="range" id="cRep" min="1" max="4" step="1" value="1"></label>
+          <label class="check"><input type="checkbox" id="cFlip"> Zrcadlit</label>
+          <h3>Barev</h3>
+          <div class="seg" id="cColors" role="group" aria-label="Počet barev">
+            <button type="button" data-v="4">4</button><button type="button" data-v="8">8</button><button type="button" data-v="16">16</button><button type="button" data-v="32">32</button><button type="button" data-v="64">64</button><button type="button" data-v="128">128</button>
+          </div>
+          <h3>Rozlišení dokola</h3>
+          <div class="seg" id="cCols" role="group" aria-label="Sloupců na otáčku">
+            <button type="button" data-v="180">180</button><button type="button" data-v="240">240</button><button type="button" data-v="360">360</button>
+          </div>
+          <label class="check"><input type="checkbox" id="cBg"> Odstranit pozadí</label>
+          <div class="field-row bg-only">
+            <label class="field"><span>Barva pozadí</span><input type="color" id="cBgColor" value="#ffffff"></label>
+            <label class="slider grow"><span>Tolerance <output id="cTolOut"></output></span><input type="range" id="cTol" min="5" max="160" step="1" value="50"></label>
+          </div>
+          <button type="button" class="btn ghost" id="cReset">Vrátit úpravy</button>
+        </div>
+
+        <div class="card">
+          <h2>Uložit do knihovny</h2>
+          <label class="field"><span>Jméno</span><input type="text" id="cName" autocomplete="off" spellcheck="false"></label>
+          <p class="hint" id="cNameOut"></p>
+          <input type="checkbox" id="cPlay" hidden>
+          <button type="button" class="big wide primary" id="cUpload"><svg><use href="#i-upload"/></svg>Uložit do knihovny</button>
+          <button type="button" class="btn ghost wide" id="cSave"><svg><use href="#i-download"/></svg>Stáhnout jako soubor .pov</button>
+        </div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </dialog>
+
+  <dialog class="sheet wide-sheet" id="dlgDraw" aria-labelledby="drawTitle">
+    <div class="sheet-in">
+      <div class="sheet-head"><h2 id="drawTitle">Kresba</h2><button type="button" class="ico" data-close aria-label="Zavřít"><svg><use href="#i-close"/></svg></button></div>
+      <section class="screen split" id="s-kreslit" data-tab="kreslit" hidden>
+      <div class="col-main">
+      <div class="pad-wrap">
+        <canvas id="dPad" width="400" height="400" aria-label="Kreslicí plocha"></canvas>
+        <div class="pad-hole" id="dHole"></div>
+      </div>
+      <div class="swatches" id="dColors" role="group" aria-label="Barva">
+        <label class="sw custom" title="Vlastní barva"><input type="color" id="dCustom" value="#7dffb0"></label>
+      </div>
+      <div class="tools">
+        <div class="seg" id="dSize" role="group" aria-label="Štětec">
+          <button type="button" data-v="5">S</button><button type="button" data-v="11">M</button><button type="button" data-v="20">L</button><button type="button" data-v="34">XL</button>
+        </div>
+        <button type="button" class="tool" id="dEraser" aria-pressed="false" aria-label="Guma"><svg><use href="#i-eraser"/></svg></button>
+        <button type="button" class="tool" id="dUndo" aria-label="Zpět"><svg><use href="#i-undo"/></svg></button>
+        <button type="button" class="tool" id="dClear" aria-label="Smazat vše"><svg><use href="#i-trash"/></svg></button>
+      </div>
+      </div>
+      <div class="col-side">
+      <div class="card">
+        <label class="switch"><input type="checkbox" id="dPreview"><span>Náhled točení</span></label>
+        <div class="stage" id="dStage" hidden><canvas id="dView" aria-label="Náhled kresby, jak se točí na tyči"></canvas></div>
+        <p class="hint">Kresba se točí jako na tyči a mění se s každým tahem. Na tyč se nic neposílá.</p>
+      </div>
+      <div class="card">
+        <label class="switch"><input type="checkbox" id="dLive"><span>Živě na tyč</span></label>
+        <p class="hint" id="dLiveInfo">Každá změna se pošle na tyč, nejvýš 4× za sekundu.</p>
+        <button type="button" class="btn wide" id="dLiveEnd" hidden>Ukončit živý obraz na tyči</button>
+      </div>
+      <div class="card">
+        <h2>Uložit do knihovny</h2>
+        <label class="field"><span>Jméno</span><input type="text" id="dName" value="kresba" autocomplete="off" spellcheck="false"></label>
+        <p class="hint" id="dNameOut"></p>
+        <label class="check"><input type="checkbox" id="dAdd" checked> Přidat do scény</label>
+        <button type="button" class="big wide primary" id="dSave"><svg><use href="#i-upload"/></svg>Uložit do knihovny</button>
+      </div>
+      </div>
+    </section>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="dlgConnect" aria-labelledby="connTitle">
+    <div class="sheet-in">
+      <div class="sheet-head"><h2 id="connTitle">Připojení k tyči</h2><button type="button" class="ico" data-close aria-label="Zavřít"><svg><use href="#i-close"/></svg></button></div>
+      <div id="connOff">
+        <button type="button" class="big wide primary" id="connBle"><svg><use href="#i-bt"/></svg><span>Připojit přes Bluetooth</span></button>
+        <button type="button" class="btn ghost wide" id="connOther" hidden>Vybrat jinou tyč</button>
+        <p class="hint" id="connBleHint">Zapni tyč a v okně prohlížeče ji vyber. Když se připojuješ poprvé, začne modře blikat: potvrď to stisknutím jejího tlačítka.</p>
+        <details class="sub" id="connWifiBox">
+          <summary>Přes domácí Wi-Fi</summary>
+          <p class="hint">Po zapnutí tyč jede přes Bluetooth. Na Wi-Fi ji přepneš podržením tlačítka na 3 sekundy.</p>
+          <label class="field"><span>Adresa tyče</span><input type="text" id="connAddress" placeholder="pov-tyc.local nebo 192.168.1.20" inputmode="url" spellcheck="false" autocapitalize="off"></label>
+          <button type="button" class="btn wide" id="connWifi"><svg><use href="#i-wifi"/></svg>Připojit přes Wi-Fi</button>
+        </details>
+      </div>
+      <div id="connOn" hidden>
+        <p id="connInfo"></p>
+        <div class="pair">
+          <button type="button" class="btn" id="connSwitch"></button>
+          <button type="button" class="btn ghost" id="connEnd">Odpojit</button>
+        </div>
+        <p class="hint" id="connSwitchHint"></p>
+      </div>
+      <p class="conn-say" id="connSay" role="status"></p>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="dlgAccount" aria-labelledby="accTitle">
+    <div class="sheet-in">
+      <div class="sheet-head"><h2 id="accTitle">Přihlášení a ukládání</h2><button type="button" class="ico" data-close aria-label="Zavřít"><svg><use href="#i-close"/></svg></button></div>
+      <div id="accOut">
+        <p id="accOutText">Všechno, co tu vytvoříš, je zatím jen v tomhle prohlížeči. Po přihlášení se to ukládá do databáze a najdeš to na každém počítači.</p>
+        <button type="button" class="big wide primary" id="accLogin"><svg><use href="#i-user"/></svg>Přihlásit se přes Google</button>
+      </div>
+      <div id="accIn" hidden>
+        <p>Přihlášený účet: <b id="accMail"></b></p>
+        <p id="accSync" role="status"></p>
+        <p class="hint" id="accDenied" hidden>Tenhle účet ještě nemá v databázi povolený přístup. Jeho ID je <code id="accId"></code>. Do té doby se všechno ukládá jen v tomhle prohlížeči.</p>
+        <div class="pair">
+          <button type="button" class="btn" id="accNow">Uložit teď</button>
+          <button type="button" class="btn ghost" id="accLogout">Odhlásit</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <nav class="tabs" aria-label="Obrazovky">
+    <a href="#editor" data-tab="editor"><svg><use href="#i-film"/></svg><span>Editor</span></a>
+    <a href="#knihovna" data-tab="knihovna"><svg><use href="#i-library"/></svg><span>Knihovna</span></a>
+    <a href="#ovladac" data-tab="ovladac"><svg><use href="#i-remote"/></svg><span>Ovladač</span></a>
+    <a href="#pohyby" data-tab="pohyby"><svg><use href="#i-saber"/></svg><span>Pohyby</span></a>
+    <a href="#gyro" data-tab="gyro"><svg><use href="#i-gyro"/></svg><span>Gyro</span></a>
+    <a href="#nastaveni" data-tab="nastaveni"><svg><use href="#i-gear"/></svg><span>Nastavení</span></a>
+    <small class="nav-foot" id="navFw"></small>
+  </nav>
+  <div class="progress" id="progress" role="status" hidden><span id="progressText"></span><div class="usage-bar"><i id="progressBar"></i></div></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script>
+    window.addEventListener('error', function (e) {
+      if (window.povBooted || e.target !== window) return;
+      document.getElementById('edWaitText').textContent = 'Apka se nespustila: ' + (e.message || 'chyba') + '. Zkus stránku obnovit.';
+    });
+  </script>
+  <script type="module" src="app.js?v=88f6dc563f" onerror="document.getElementById('edWaitText').textContent='Apka se nenačetla celá. Zkus stránku obnovit.'"></script>
+</body>
+</html>

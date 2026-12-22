@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070709">
+  <title>POV tyč – simulátor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff7a1a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/sim.css">
+</head>
+<body>
+  <header class="top">
+    <h1>POV tyč <span>simulátor</span></h1>
+    <p class="lead">Takhle to uvidí oko nebo foťák, když tyč roztočíš na provázku.</p>
+  </header>
+
+  <main class="sim">
+    <section class="stage">
+      <div class="stage-box">
+        <canvas id="view" aria-label="Simulace roztočené tyče"></canvas>
+      </div>
+      <div class="hud" id="hud"></div>
+      <div class="note" id="note" role="status" hidden></div>
+      <div class="stage-actions">
+        <button type="button" id="playBtn" class="btn">Pauza</button>
+        <button type="button" id="snapBtn" class="btn">Uložit snímek</button>
+        <a id="snapLink" hidden download="pov-tyc.png">snímek</a>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <fieldset>
+        <legend>Obrázek</legend>
+        <label class="row">
+          <span>Ukázka</span>
+          <select id="demo"></select>
+        </label>
+        <label class="file">
+          <input type="file" id="file" accept=".pov,image/*" multiple>
+          <span class="btn">Načíst vlastní .pov nebo obrázek</span>
+        </label>
+        <p class="hint" id="fileInfo">Víc obrázků najednou = animace. Široký obrázek se omotá dokola jako pás.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Točení</legend>
+        <label class="slider">
+          <span>Rychlost <output id="rpsOut"></output></span>
+          <input type="range" id="rps" min="0" max="8" step="0.1" value="0.9">
+        </label>
+        <label class="check"><input type="checkbox" id="ccw"> Točit obráceně</label>
+        <label class="slider">
+          <span>Klepání ruky <output id="wobbleOut"></output></span>
+          <input type="range" id="wobble" min="0" max="1" step="0.05" value="0.2">
+        </label>
+        <label class="slider">
+          <span>Provázek a rukojeť <output id="innerOut"></output></span>
+          <input type="range" id="inner" min="0" max="0.6" step="0.01" value="0.15">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kdo se dívá</legend>
+        <label class="slider">
+          <span>Expozice <output id="expOut"></output></span>
+          <input type="range" id="exposure" min="0" max="1" step="0.001">
+        </label>
+        <div class="chips" role="group" aria-label="Předvolby expozice">
+          <button type="button" class="chip" data-exp="35">Oko</button>
+          <button type="button" class="chip" data-exp="250">Video</button>
+          <button type="button" class="chip" data-exp="1500">Foťák</button>
+        </div>
+        <div class="seg" role="group" aria-label="Pohled">
+          <button type="button" data-view="front" aria-pressed="true">Zepředu</button>
+          <button type="button" data-view="back" aria-pressed="false">Zezadu</button>
+        </div>
+        <label class="check"><input type="checkbox" id="stick" checked> Ukázat tyč a provázek</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>LED pásek</legend>
+        <label class="row">
+          <span>Rozložení</span>
+          <select id="layout">
+            <option value="single">1 pásek (72 LED)</option>
+            <option value="halves">2 pásky proti sobě (144 LED)</option>
+            <option value="back">Pásek i vzadu (144 LED)</option>
+          </select>
+        </label>
+        <label class="slider">
+          <span>Jas <output id="brightOut"></output></span>
+          <input type="range" id="brightness" min="0" max="100" step="1" value="50">
+        </label>
+        <p class="hint" id="power"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Připojit k tyči</legend>
+        <p class="hint">Simulátor pak ukazuje, co právě hraje tyč, a točí se její rychlostí.</p>
+        <label class="row">
+          <span>Adresa</span>
+          <input type="url" id="base" placeholder="stejná jako stránka" inputmode="url" autocomplete="off" spellcheck="false">
+        </label>
+        <button type="button" id="connectBtn" class="btn wide">Připojit</button>
+        <p class="hint" id="twin"></p>
+      </fieldset>
+    </aside>
+  </main>
+
+  <script type="module" src="js/sim-ui.js"></script>
+</body>
+</html>
