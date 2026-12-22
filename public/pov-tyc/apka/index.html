@@ -750,10 +750,10 @@
       <div id="connOff">
         <button type="button" class="big wide primary" id="connBle"><svg><use href="#i-bt"/></svg><span>Připojit přes Bluetooth</span></button>
         <button type="button" class="btn ghost wide" id="connOther" hidden>Vybrat jinou tyč</button>
-        <p class="hint" id="connBleHint">Zapni tyč a v okně prohlížeče ji vyber. Když se připojuješ poprvé, rozsvítí se modře: potvrď to stisknutím jejího tlačítka.</p>
+        <p class="hint" id="connBleHint">Zapni tyč a v okně prohlížeče ji vyber. Když se připojuješ poprvé, rozsvítí se modře: otoč ji vzhůru nohama a chvilku ji tak podrž.</p>
         <details class="sub" id="connWifiBox">
           <summary>Přes domácí Wi-Fi</summary>
-          <p class="hint">Po zapnutí tyč jede přes Bluetooth. Na Wi-Fi ji přepneš podržením tlačítka na 3 sekundy.</p>
+          <p class="hint">Po zapnutí tyč jede přes Bluetooth. Na Wi-Fi ji přepneš tady, když je připojená, nebo vypínačem: třikrát za sebou ji vypni a zapni.</p>
           <label class="field"><span>Adresa tyče</span><input type="text" id="connAddress" placeholder="povtyc.local nebo 192.168.1.20" inputmode="url" spellcheck="false" autocapitalize="off"></label>
           <button type="button" class="btn wide" id="connWifi"><svg><use href="#i-wifi"/></svg>Připojit přes Wi-Fi</button>
         </details>
@@ -808,6 +808,6 @@
       document.getElementById('edWaitText').textContent = 'Apka se nespustila: ' + (e.message || 'chyba') + '. Zkus stránku obnovit.';
     });
   </script>
-  <script type="module" src="app.js?v=676bd8f308" onerror="document.getElementById('edWaitText').textContent='Apka se nenačetla celá. Zkus stránku obnovit.'"></script>
+  <script type="module" src="app.js?v=8d638863b2" onerror="document.getElementById('edWaitText').textContent='Apka se nenačetla celá. Zkus stránku obnovit.'"></script>
 </body>
 </html>
