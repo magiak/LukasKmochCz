@@ -7,7 +7,12 @@
   <meta name="robots" content="noindex">
   <title>POV tyč</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='17' fill='%23070709'/%3E%3Ccircle cx='30.5' cy='13.4' r='2.7' fill='%23ca42ea' opacity='0.88'/%3E%3Ccircle cx='30.5' cy='20.6' r='2.7' fill='%239549ff' opacity='0.90'/%3E%3Ccircle cx='26.9' cy='26.9' r='2.7' fill='%235e55ff' opacity='0.93'/%3E%3Ccircle cx='20.6' cy='30.5' r='2.7' fill='%233c80fc' opacity='0.95'/%3E%3Ccircle cx='13.4' cy='30.5' r='2.7' fill='%232ac3f6' opacity='0.97'/%3E%3Ccircle cx='3.5' cy='20.6' r='2.7' fill='%2343ea69' opacity='0.88'/%3E%3Ccircle cx='3.5' cy='13.4' r='2.7' fill='%23b7e446' opacity='0.90'/%3E%3Ccircle cx='7.1' cy='7.1' r='2.7' fill='%23fbc734' opacity='0.93'/%3E%3Ccircle cx='13.4' cy='3.5' r='2.7' fill='%23fe8b3a' opacity='0.95'/%3E%3Ccircle cx='20.6' cy='3.5' r='2.7' fill='%23ff6078' opacity='0.97'/%3E%3Ccircle cx='7.1' cy='26.9' r='2.5' fill='%23fff'/%3E%3Ccircle cx='11.1' cy='22.9' r='2.5' fill='%23fff'/%3E%3Ccircle cx='15.0' cy='19.0' r='2.5' fill='%23fff'/%3E%3Ccircle cx='19.0' cy='15.0' r='2.5' fill='%23fff'/%3E%3Ccircle cx='22.9' cy='11.1' r='2.5' fill='%23fff'/%3E%3Ccircle cx='26.9' cy='7.1' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=92deea4af2">
+  <link rel="stylesheet" href="style.css?v=13ccabea84">
+  <script>
+    // Before the first paint, so that the menu does not jump. Until the user decides, by the room there is.
+    try { var menu = localStorage.getItem('pov.menu'); } catch (e) {}
+    if (menu ? menu === 'narrow' : innerWidth < 1280) document.documentElement.classList.add('narrow-menu');
+  </script>
 </head>
 <body>
   <svg width="0" height="0" class="sprite" aria-hidden="true">
@@ -17,6 +22,7 @@
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></symbol>
     <symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 8l10 8.5-5 4.5V3l5 4.5L7 16"/></symbol>
     <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0M6.2 13a8.5 8.5 0 0 1 11.6 0M9.3 16.3a4 4 0 0 1 5.4 0"/><path d="M12 19.5v.1"/></symbol>
+    <symbol id="i-fold" viewBox="0 0 24 24"><path d="M12.5 5.5L6 12l6.5 6.5M19 5.5L12.5 12l6.5 6.5"/></symbol>
     <symbol id="i-remote" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 12l4.5-4.5"/><path d="M12 3.5v2M3.5 12h2M18.5 12h2"/></symbol>
     <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 15h18M9 9v6M15 9v6"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.5M4 12h.5M4 18h.5"/></symbol>
@@ -791,6 +797,7 @@
     <a href="#gyro" data-tab="gyro"><svg><use href="#i-gyro"/></svg><span>Gyro</span></a>
     <a href="#nastaveni" data-tab="nastaveni"><svg><use href="#i-gear"/></svg><span>Nastavení</span></a>
     <small class="nav-foot" id="navFw"></small>
+    <button type="button" class="nav-fold" id="navFold"><svg><use href="#i-fold"/></svg><span>Zmenšit menu</span></button>
   </nav>
   <div class="progress" id="progress" role="status" hidden><span id="progressText"></span><div class="usage-bar"><i id="progressBar"></i></div></div>
   <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -801,6 +808,6 @@
       document.getElementById('edWaitText').textContent = 'Apka se nespustila: ' + (e.message || 'chyba') + '. Zkus stránku obnovit.';
     });
   </script>
-  <script type="module" src="app.js?v=52adb16484" onerror="document.getElementById('edWaitText').textContent='Apka se nenačetla celá. Zkus stránku obnovit.'"></script>
+  <script type="module" src="app.js?v=676bd8f308" onerror="document.getElementById('edWaitText').textContent='Apka se nenačetla celá. Zkus stránku obnovit.'"></script>
 </body>
 </html>
