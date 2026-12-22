@@ -26,6 +26,7 @@ The site showcases personal and professional projects, tech stack, and infrastru
 - `src/layouts/Base.astro` - base HTML layout (reset, system font)
 - `src/pages/index.astro` - the portfolio page (currently placeholder)
 - `public/CNAME` - custom domain config for GitHub Pages
+- `public/pov-tyc/` - draft landing page for the POV staff, copied from `pov-tyc/prodejni-web/` in the `halloween` repo. Edit it there.
 
 ## Key file
 

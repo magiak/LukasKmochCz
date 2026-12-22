@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POV tyč: kreslí světlem do vzduchu</title>
+<meta name="description" content="Světelná tyč z 288 diod. Roztočíš ji a kreslí do vzduchu obrázky, nápisy a animace, které si nahraješ z telefonu.">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Návrh prodejní stránky (landing page) pro POV tyč, světelnou tyč, která při točení kreslí obrázky do vzduchu. Celou stránkou prochází jedna tyč z barevných diod: v úvodu ji návštěvník roztočí myší, pak na ní zkouší klepnutí a přehození, vybírá obrázky, píše vlastní nápis a projde apku, parametry, otázky a formulář zájemců. Černá stránka, bílé nadpisy z diod, barva jen ze světla.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tři pravidla: 1. barva je jen světlo z diod, všechno ostatní je černé, bílé nebo šedé.
+   2. nejmenší díl je dioda: nadpisy, linky, ikony i obrázky jsou z teček. 3. na stránce je jediná tyč a hýbe s ní návštěvník. */
+@property --k{syntax:"<number>";inherits:true;initial-value:0}
+:root{color-scheme:dark;--night:#070709;--lamp:#f3f3f0;--dim:#a2a2ab;--off:#2b2b32;--paper:#ececea;--ink:#0c0c0e;--g:max(4.6vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--lamp);font:18px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+#light{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1}
+h1,h2,.num{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:.92;margin:0;position:relative}
+h1{font-size:clamp(72px,7.35vw,138px)}
+h2{font-size:clamp(56px,6.1vw,104px);text-wrap:balance}
+h3{font:700 21px/1.25 "Sofia Sans",sans-serif;margin:0}
+.led{color:transparent;letter-spacing:.022em;word-spacing:.05em}.led canvas{position:absolute;pointer-events:none}
+.led::selection{background:#fff3}
+p{margin:0;max-width:56ch;text-wrap:pretty}
+.lead{font-size:clamp(18px,1.35vw,22px);line-height:1.5;max-width:44ch}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.in{width:100%;max-width:1640px;margin-inline:auto;padding-inline:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 28px;border:0;border-radius:27px;background:var(--lamp);color:var(--ink);font:700 18px/1.2 "Sofia Sans",sans-serif;text-decoration:none;cursor:pointer;position:relative}
+.btn::before{content:"";position:absolute;inset:-5px;border-radius:32px;z-index:-1;background:conic-gradient(from 200deg,#ff3ccd,#a546ff,#465aff,#28cdf5,#32eb6e,#fae132,#ff3ccd);opacity:0;transition:opacity .25s;filter:blur(9px)}
+.btn:hover::before,.btn:focus-visible::before{opacity:1}
+
+/* Linka z nerozsvícených diod. Rozsvítí se tam, kudy projede myš. */
+.rule{height:10px;border:0;margin:0;position:relative;--k:0;--x:50%;transition:--k .9s;background:radial-gradient(circle,var(--off) 0 1.9px,#0000 2.5px) 0 50%/10px 10px repeat-x}
+.rule::after{content:"";position:absolute;inset:-3px 0;opacity:var(--k);background:linear-gradient(90deg,#ff3ccd,#a546ff,#465aff,#28cdf5,#32eb6e,#fae132,#ff3ccd,#a546ff) 0/1200px;
+ -webkit-mask:radial-gradient(circle,#000 0 2.6px,#0000 3.4px) 0 50%/10px 10px repeat-x,radial-gradient(circle 190px at var(--x) 50%,#000,#0000);mask:radial-gradient(circle,#000 0 2.6px,#0000 3.4px) 0 50%/10px 10px repeat-x,radial-gradient(circle 190px at var(--x) 50%,#000,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+
+header{position:sticky;top:0;z-index:9;background:linear-gradient(var(--night) 55%,#07070900)}
+header.den{background:var(--night)}
+header .in{display:flex;align-items:center;gap:30px;min-height:76px}
+header nav{display:flex;gap:28px;margin-inline-start:auto}
+header a{text-decoration:none}header nav a{padding:12px 0;color:var(--dim)}header nav a:hover{color:var(--lamp)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+.logo svg{width:34px;height:34px}
+header .btn{min-height:44px;padding:8px 20px;font-size:16px}
+
+.hero{height:clamp(600px,calc(100svh - 76px),1060px);position:relative;touch-action:pan-y;cursor:grab;overflow:clip}
+.hero .in{height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,2.4vw,34px);align-items:flex-start;pointer-events:none}
+.hero .in>*{pointer-events:auto}
+.hero h1{max-width:4.95em}
+.hero .lead{max-width:34ch}
+[data-stage=spin]{position:absolute;width:min(118vh,68vw,1180px);aspect-ratio:1;left:74.5%;top:49%;translate:-50% -50%;pointer-events:none}
+.hud{position:absolute;left:max(var(--g),calc(50% - 820px + var(--g)));bottom:30px;color:var(--dim);font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums;pointer-events:none}
+.hud b{color:var(--lamp);font-weight:700;display:inline-block;min-width:4.4em}
+
+section{position:relative}
+.gap{padding-top:clamp(90px,11vw,190px)}
+.head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(28px,6vw,110px);align-items:end}
+
+.hand{height:clamp(210px,25vw,440px);cursor:pointer}
+.acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(16px,2vw,36px)}
+.acts button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:8px;align-content:start;padding:0 0 18px;color:var(--dim)}
+.acts svg{width:84px;height:64px;margin:16px 0 4px;stroke:currentColor;fill:none;stroke-linecap:round;overflow:visible}
+.acts .d{stroke-width:4;stroke-dasharray:0 6.4}.acts .l{stroke-width:1.6;opacity:.75}
+.acts b{color:var(--lamp);font-size:21px;line-height:1.2}
+.acts button:hover,.acts button[aria-pressed=true]{color:var(--lamp)}
+.acts button:focus-visible{outline:3px solid var(--lamp);outline-offset:6px}
+.acts button[aria-pressed=true] .rule,.acts button:hover .rule{--k:1;--x:50%}
+.acts .rule::after{-webkit-mask:radial-gradient(circle,#000 0 2.6px,#0000 3.4px) 0 50%/10px 10px repeat-x;mask:radial-gradient(circle,#000 0 2.6px,#0000 3.4px) 0 50%/10px 10px repeat-x}
+
+.play{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:center}
+.disc{aspect-ratio:1;touch-action:pan-y;cursor:grab;position:relative}
+.panel{display:grid;gap:26px}
+.pics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.pics button{padding:0;border:0;aspect-ratio:1;border-radius:50%;background:#000;cursor:pointer;min-height:44px;box-shadow:0 0 0 1px var(--off)}
+.pics canvas{width:100%;height:100%;display:block;border-radius:50%}
+.pics button:hover{box-shadow:0 0 0 2px var(--dim)}
+.pics button[aria-pressed=true]{box-shadow:0 0 0 3px var(--night),0 0 0 6px var(--lamp)}
+.fld{display:grid;gap:9px}
+label,legend{font-weight:700}
+input[type=text],input[type=email]{width:100%;min-height:54px;padding:10px 20px;border:2px solid var(--dim);border-radius:27px;background:var(--night);color:inherit;font:600 18px "Sofia Sans",sans-serif}
+input:focus-visible{border-color:var(--lamp)}
+input::placeholder{color:var(--dim);opacity:1;font-weight:400}
+fieldset{border:0;margin:0;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.seg label{position:relative;font-weight:600}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:23px;box-shadow:inset 0 0 0 2px var(--off);background:var(--night)}
+.seg input:hover+span{box-shadow:inset 0 0 0 2px var(--dim)}
+.seg input:checked+span{background:var(--lamp);color:var(--ink);box-shadow:none}
+.seg input:focus-visible+span{outline:3px solid var(--lamp);outline-offset:3px}
+.note{color:var(--dim);font-size:17px;min-height:3.1em}
+
+.scan{height:clamp(216px,27vw,470px);margin-top:clamp(28px,4vw,64px);touch-action:pan-y;cursor:ew-resize;position:relative}
+.scan canvas{position:absolute;inset:0;width:100%;height:100%}
+.under{height:clamp(190px,21vw,370px)}
+
+.app .head{align-items:start}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,56px);margin-top:clamp(36px,5vw,84px);position:relative}
+.lamp{position:absolute;left:calc(-1*var(--g));right:calc(-1*var(--g));top:0;height:62%;pointer-events:none}
+.phones figure,.ed{margin:0;display:grid;gap:14px;align-content:start}
+.phones figure{max-width:330px;width:100%;margin-inline:auto;position:relative}
+.phones img{border-radius:34px;border:8px solid #17171b;box-shadow:0 0 0 1px #3a3a42;background:#000}
+.phones p,.ed p{color:var(--dim)}
+.ed{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(24px,4vw,72px);align-items:end;margin-top:clamp(64px,7vw,120px)}
+.ed img{border-radius:14px;box-shadow:0 0 0 1px #3a3a42;width:100%}.ed div{display:grid;gap:12px}
+
+.day{background:var(--paper);color:var(--ink);--off:#bcbcb8;--dim:#55555c;margin-top:clamp(90px,11vw,190px);padding-block:clamp(64px,8vw,140px)}
+.body{margin:clamp(44px,6vw,100px) 0 0}
+.body svg{display:block;width:100%;height:auto;overflow:visible}
+.dims{display:grid;grid-template-columns:547fr 320fr 547fr;gap:0 10px;text-align:center;margin-top:18px;font-weight:700}
+.dims span{padding-top:10px;display:block}.dims small{display:block;font-size:16px;font-weight:400;color:var(--dim)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(18px,3vw,56px);margin:clamp(48px,6vw,96px) 0}
+.num{font-size:clamp(74px,8.4vw,146px);display:block;width:max-content}
+.nums p{margin-top:10px;max-width:22ch}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(36px,6vw,110px)}
+dl{margin:14px 0 0}dl>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid #c6c6c2}dt{font-weight:700}dd{margin:0}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(18px,2.4vw,40px);align-items:start}
+.now img{border-radius:6px;width:100%}
+.now ul{margin:12px 0 0;padding-inline-start:1.1em;display:grid;gap:7px}.now div{display:grid;gap:10px}
+
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,6vw,110px)}
+summary{cursor:pointer;list-style:none;padding:20px 48px 20px 0;font-weight:700;font-size:21px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:22px;height:22px;margin-top:-11px;background:radial-gradient(circle,currentColor 0 1.9px,#0000 2.5px) 0 0/5.5px 5.5px;-webkit-mask:linear-gradient(#000 0 0) 50% 50%/100% 5.5px no-repeat,linear-gradient(#000 0 0) 50% 50%/5.5px 100% no-repeat;mask:linear-gradient(#000 0 0) 50% 8.25px/100% 5.5px no-repeat,linear-gradient(#000 0 0) 8.25px 50%/5.5px 100% no-repeat}
+details[open] summary::after{mask:linear-gradient(#000 0 0) 50% 8.25px/100% 5.5px no-repeat}
+details p{padding:0 48px 26px 0;color:var(--dim)}
+
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,6vw,110px);align-items:center;padding-bottom:clamp(70px,8vw,130px)}
+.end>div{display:grid;gap:24px}
+form{display:grid;gap:24px;max-width:560px}form .btn{justify-self:start}
+#done{font-weight:700;min-height:1.6em}
+footer{padding-bottom:44px;color:var(--dim);font-size:16px}
+footer .in{display:grid;gap:22px}footer .in>div{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+.nogl .hud{display:none}.nogl [data-stage=spin]{background:url(zaloha.webp) center/contain no-repeat}
+
+@media(max-width:1080px){.hero .lead{max-width:29ch}header nav{display:none}header .btn{margin-inline-start:auto}
+ .acts{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 24px}}
+@media(max-width:940px){
+ h1{font-size:clamp(66px,8vw + 36px,112px)}h2{font-size:clamp(54px,13.4vw,92px)}
+ .hero{height:clamp(680px,calc(100svh - 76px),1000px);display:flex;flex-direction:column}.hero .in{height:auto;padding-bottom:74px;gap:18px}.hero h1{max-width:none}
+ [data-stage=spin]{position:relative;left:0;top:0;translate:none;width:auto;aspect-ratio:auto;flex:1 1 0}
+ .hud{bottom:22px}
+ .head,.play,.ed,.two,.faq,.end{grid-template-columns:minmax(0,1fr)}
+ .ed img{order:-1}.end .disc{order:-1}.disc{width:min(100%,520px);margin-inline:auto}
+ .nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){body{font-size:17px}
+ .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--g));padding-inline:var(--g);scroll-padding-inline:var(--g)}.phones figure{flex:0 0 72%;scroll-snap-align:start;margin:0}.lamp{position:absolute}
+ .acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.acts svg{width:66px;height:50px}.acts button:last-child{grid-column:1/-1}
+ .dims{font-size:15px;gap:0 6px}.dims small{font-size:14px}
+ dl>div{grid-template-columns:7em minmax(0,1fr)}
+ .seg span{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rule{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="light" aria-hidden="true"></canvas>
+<header><div class="in">
+ <a class="logo" href="#uvod"><svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="17" cy="17" r="14.5" stroke-width="2.6" stroke-dasharray="0 5.06" opacity=".45"/><path d="M8.2 25.8 25.8 8.2" stroke-width="4" stroke-dasharray="0 6.2"/></svg>POV tyč</a>
+ <nav aria-label="Hlavní"><a href="#pohyby">Pohyby</a><a href="#vyzkousej">Obrázky</a><a href="#apka">Apka</a><a href="#parametry">Parametry</a><a href="#otazky">Otázky</a></nav>
+ <a class="btn" href="#zajem">Mám zájem</a>
+</div></header>
+
+<main>
+<section class="hero" id="uvod"><div data-stage="spin"></div>
+ <div class="in"><h1 class="led" data-n="25">Tyč, která kreslí světlem do&nbsp;vzduchu</h1>
+ <p class="lead">Roztočíš ji a z&nbsp;288 diod je obrázek, nápis nebo animace. Nahraješ si do ní cokoli z&nbsp;telefonu.</p>
+ <a class="btn" href="#zajem">Dej mi vědět, až půjde koupit</a></div>
+ <div class="hud"><b id="rps">0,0 ot/s</b><span id="hint">Roztoč ji myší, klepnutím změníš obrázek</span></div>
+</section>
+
+<section class="gap" id="pohyby"><div class="in head"><h2 class="led">Ví, co s&nbsp;ní děláš</h2><p class="lead">Gyroskop uvnitř měří pohyb tisíckrát za sekundu a tyč na něj odpoví světlem. Co přesně udělá, si nastavíš. Vyber pohyb.</p></div>
+ <div class="hand" id="hand" data-stage="hand"></div>
+ <div class="in acts" id="acts"></div>
+</section>
+
+<section class="gap" id="vyzkousej"><div class="in play">
+ <div class="disc" id="disc" data-stage="play" role="img" aria-label="Točící se tyč kreslí vybraný obrázek"></div>
+ <div class="panel"><h2 class="led">Nakreslí, co jí dáš</h2>
+  <p>Obrázek stojí rovně a drží na místě, ať točíš pomalu, rychle nebo na druhou stranu. Zkus to myší nebo prstem.</p>
+  <div class="pics" id="pics" role="group" aria-label="Obrázky a efekty"></div>
+  <div class="fld"><label for="napis">Nebo napiš, co má nakreslit</label><input type="text" id="napis" maxlength="16" autocomplete="off" placeholder="Třeba tvoje jméno"></div>
+  <fieldset><legend>Jak se na ni díváš</legend><div class="seg">
+   <label><input type="radio" name="oko" id="oko-a" value="oko"><span>Vlastníma očima</span></label>
+   <label><input type="radio" name="oko" id="oko-b" value="fotak" checked><span>Foťákem s dlouhou závěrkou</span></label></div></fieldset>
+  <p class="note" id="okoTxt"></p></div>
+</div></section>
+
+<section class="gap" id="jak"><div class="in head"><h2 class="led">Svítí vždycky jen jedna čárka</h2><p class="lead">V&nbsp;každém okamžiku ukazuje jediný sloupec diod. Zbytek dokreslí tvoje oko, které si světlo pamatuje asi desetinu sekundy. Přejeď přes tmu pomalu, a pak rychle.</p></div>
+ <div class="scan" id="scan" data-stage="scan" role="img" aria-label="Svislá tyč jede přes tmu a nechává za sebou kočky nakreslené světlem"><canvas></canvas></div><div class="under"></div>
+</section>
+
+<section class="app" id="apka"><div class="in">
+ <div class="head"><h2 class="led">Apka bydlí přímo v&nbsp;tyči</h2><p class="lead">Připojíš telefon k&nbsp;její Wi-Fi a otevřeš stránku v&nbsp;prohlížeči. Nic neinstaluješ a nepotřebuješ účet ani internet, takže funguje i uprostřed louky.</p></div>
+ <div class="phones" tabindex="0" aria-label="Obrazovky apky"><div class="lamp" data-stage="lamp"></div>
+  <figure><img src="apka2.jpg" width="585" height="1200" loading="lazy" alt="Kreslení prstem: čtyři barevná srdce v kruhu"><figcaption><h3>Namaluješ prstem</h3><p>Co nakreslíš do kruhu, to tyč nakreslí do vzduchu. Stejně tak fotku, GIF, video nebo text.</p></figcaption></figure>
+  <figure><img src="apka3.jpg" width="585" height="1200" loading="lazy" alt="Mřížka vestavěných efektů s náhledy"><figcaption><h3>Vybereš z&nbsp;80 efektů</h3><p>Plameny, mandaly, galaxie, Halloween i Vánoce. U&nbsp;řady z&nbsp;nich si zvolíš barvu.</p></figcaption></figure>
+  <figure><img src="apka1.jpg" width="585" height="1200" loading="lazy" alt="Ovladač s náhledem dýně, tlačítky Předchozí a Další a jasem"><figcaption><h3>Ovládáš ji na dálku</h3><p>Vidíš, co právě kreslí. Přepneš obrázek, ztlumíš jas, zhasneš.</p></figcaption></figure>
+ </div>
+ <div class="ed"><div><h3>Z&nbsp;obrázků poskládáš celé představení</h3><p>Dáš je za sebe na časovou osu a určíš, co je přepne: čas, otáčky, nebo tvůj pohyb. Při vystoupení pak na telefon nesáhneš.</p></div><img src="editor.jpg" width="1600" height="1000" loading="lazy" alt="Editor scén na počítači s časovou osou obrázků"></div>
+</div></section>
+
+<section class="day" id="parametry"><div class="in">
+ <div class="head"><h2 class="led">Když se rozsvítí</h2><p class="lead">Černá rukojeť, dvě průhledné trubky a v&nbsp;nich pásky diod zády k&nbsp;sobě. Obrázek tak vidíš ty i ti naproti, jen nápis se z&nbsp;druhé strany čte zrcadlově.</p></div>
+ <div class="body"><div id="tyc"></div><div class="dims"><span><i class="rule" style="display:block"></i>50&nbsp;cm<small>svítí</small></span><span><i class="rule" style="display:block"></i>32&nbsp;cm<small>držíš</small></span><span><i class="rule" style="display:block"></i>50&nbsp;cm<small>svítí</small></span></div></div>
+ <div class="nums"><div><b class="num led" data-n="22">288</b><p>barevných diod na čtyřech páscích</p></div><div><b class="num led" data-n="22">1,4&nbsp;m</b><p>měří tyč i kruh, který nakreslí</p></div><div><b class="num led" data-n="22">1600</b><p>sloupců obrazu na jednu otáčku</p></div><div><b class="num led" data-n="22">3,9</b><p>otáčky za sekundu je náš rekord</p></div></div>
+ <div class="two">
+  <div><h3>Umí už teď</h3><dl>
+   <div><dt>Obsah</dt><dd>obrázek, GIF, video, text, kresba prstem</dd></div>
+   <div><dt>Efekty</dt><dd>přes 80 vestavěných</dd></div>
+   <div><dt>Pohyby</dt><dd>ťuknutí o zem, klepnutí, přehození, začátek a konec točení, strany v&nbsp;osmičce</dd></div>
+   <div><dt>Připojení</dt><dd>vlastní Wi-Fi, ovládání v&nbsp;prohlížeči</dd></div>
+   <div><dt>Aktualizace</dt><dd>přes Wi-Fi, nové efekty přibývají</dd></div></dl></div>
+  <div class="now"><img src="ruka.jpg" width="956" height="1400" loading="lazy" alt="Ruka drží svisle rozsvícenou tyč, dole osvětluje podlahu modře"><div><h3>Tohle je skutečný prototyp</h3><p>Než ji začneme prodávat, chceme mít hotové:</p><ul><li>střed, který se rozpojí, aby se vešla do batohu</li><li>nabíjení přes USB-C</li><li>změřenou výdrž baterie a váhu</li><li>cenu a termín</li></ul></div></div>
+ </div></div></section>
+
+<section class="gap" id="otazky"><div class="in faq"><h2 class="led">Na co se lidi ptají</h2><div id="faq">
+ <details open><summary>Uvidím celý obrázek i naživo?</summary><p>Vidíš kus obrázku, který putuje dokola. Čím rychleji točíš, tím víc z&nbsp;něj vidíš najednou. Celý ho zachytí foťák s&nbsp;delší závěrkou.</p></details>
+ <details><summary>Musím umět točit s&nbsp;tyčí?</summary><p>Na obrázky stačí obyčejné točení před sebou. A když se netočí, funguje jako svítící tyč, která reaguje na klepnutí a přehození.</p></details>
+ <details><summary>Bliká?</summary><p>Ano. Světlo se při točení rychle mění a někomu to může být nepříjemné. Není vhodná pro lidi s&nbsp;fotosenzitivní epilepsií ani v&nbsp;jejich blízkosti.</p></details>
+ <details><summary>Funguje s&nbsp;mým telefonem?</summary><p>Vyzkoušená je v&nbsp;Chromu na Androidu a na počítači s&nbsp;Windows. Na iPhonu jsme ji zatím nezkoušeli.</p></details>
+ <details><summary>Můžu s&nbsp;ní ven do deště?</summary><p>Ne. Elektronika zatím není chráněná proti vodě.</p></details>
+ <details><summary>Kdy se začne prodávat a za kolik?</summary><p>Ještě nevíme. Nech nám e-mail a napíšeme ti, až bude jasná cena a termín.</p></details>
+</div></div></section>
+
+<section class="gap" id="zajem"><div class="in end">
+ <div><h2 class="led">Chceš jednu z&nbsp;prvních?</h2><p class="lead">Nech nám e-mail. Ozveme se jednou, až budeme znát cenu a termín. Nic teď neplatíš ani neobjednáváš.</p>
+ <form id="form" novalidate><div class="fld"><label for="mail">Tvůj e-mail</label><input type="email" id="mail" autocomplete="email" placeholder="jmeno@example.cz"></div>
+  <fieldset><legend>Na co bys ji chtěl nebo chtěla?</legend><div class="seg" id="proc"></div></fieldset>
+  <button class="btn" type="submit">Dej mi vědět</button><p id="done" role="status">Stránka je zatím návrh, e-mail se nikam neposílá.</p></form></div>
+ <div class="disc" id="konec" data-stage="end" role="img" aria-label="Točící se tyč píše světlem"></div>
+</div></section>
+</main>
+<footer><div class="in"><hr class="rule"><div><span>Navrženo, vytištěno a naprogramováno doma v&nbsp;Česku.</span><span>Návrh stránky, čtvrtá verze</span></div></div></footer>
+<script src="svetlo.js"></script>
+<script src="web.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
