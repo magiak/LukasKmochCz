@@ -399,8 +399,11 @@
 
             <fieldset>
               <legend>Aktualizace firmwaru</legend>
+              <p class="hint" id="updText"></p>
+              <button type="button" class="btn wide" id="updGo" hidden><svg><use href="#i-upload"/></svg><span></span></button>
               <label class="file-pick"><input type="file" id="sOtaFile" accept=".bin,application/octet-stream"><span class="btn ghost wide" id="sOtaName">Vybrat soubor .bin</span></label>
               <button type="button" class="btn wide" id="sOta" disabled><svg><use href="#i-upload"/></svg>Nahrát firmware</button>
+              <button type="button" class="btn ghost wide" id="updPublish" disabled hidden>Uložit vybraný soubor na server</button>
             </fieldset>
 
             <fieldset>
@@ -797,6 +800,7 @@
     <a href="#gyro" data-tab="gyro"><svg><use href="#i-gyro"/></svg><span>Gyro</span></a>
     <a href="#nastaveni" data-tab="nastaveni"><svg><use href="#i-gear"/></svg><span>Nastavení</span></a>
     <small class="nav-foot" id="navFw"></small>
+    <button type="button" class="nav-fold" id="navUpdate" hidden><svg><use href="#i-upload"/></svg><span></span></button>
     <button type="button" class="nav-fold" id="navFold"><svg><use href="#i-fold"/></svg><span>Zmenšit menu</span></button>
   </nav>
   <div class="progress" id="progress" role="status" hidden><span id="progressText"></span><div class="usage-bar"><i id="progressBar"></i></div></div>
@@ -808,6 +812,6 @@
       document.getElementById('edWaitText').textContent = 'Apka se nespustila: ' + (e.message || 'chyba') + '. Zkus stránku obnovit.';
     });
   </script>
-  <script type="module" src="app.js?v=45257629b6" onerror="document.getElementById('edWaitText').textContent='Apka se nenačetla celá. Zkus stránku obnovit.'"></script>
+  <script type="module" src="app.js?v=57960677e5" onerror="document.getElementById('edWaitText').textContent='Apka se nenačetla celá. Zkus stránku obnovit.'"></script>
 </body>
 </html>

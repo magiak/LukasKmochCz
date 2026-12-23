@@ -1,0 +1,1 @@
+function c(n){let e=/POVFW\|(\d+\.\d+\.\d+)\|(\w+)\|([^\0]*)\0/.exec(new TextDecoder("latin1").decode(n));return e&&{version:e[1],board:e[2],build:e[3]}}function a(n,e){let[d,i]=[n,e].map(r=>String(r).split(".").map(o=>parseInt(o,10)||0)),t=d.findIndex((r,o)=>r!==(i[o]||0));return t>=0&&d[t]>(i[t]||0)}export{c as a,a as b};
