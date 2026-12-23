@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>POV tyč</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='17' fill='%23070709'/%3E%3Ccircle cx='30.5' cy='13.4' r='2.7' fill='%23ca42ea' opacity='0.88'/%3E%3Ccircle cx='30.5' cy='20.6' r='2.7' fill='%239549ff' opacity='0.90'/%3E%3Ccircle cx='26.9' cy='26.9' r='2.7' fill='%235e55ff' opacity='0.93'/%3E%3Ccircle cx='20.6' cy='30.5' r='2.7' fill='%233c80fc' opacity='0.95'/%3E%3Ccircle cx='13.4' cy='30.5' r='2.7' fill='%232ac3f6' opacity='0.97'/%3E%3Ccircle cx='3.5' cy='20.6' r='2.7' fill='%2343ea69' opacity='0.88'/%3E%3Ccircle cx='3.5' cy='13.4' r='2.7' fill='%23b7e446' opacity='0.90'/%3E%3Ccircle cx='7.1' cy='7.1' r='2.7' fill='%23fbc734' opacity='0.93'/%3E%3Ccircle cx='13.4' cy='3.5' r='2.7' fill='%23fe8b3a' opacity='0.95'/%3E%3Ccircle cx='20.6' cy='3.5' r='2.7' fill='%23ff6078' opacity='0.97'/%3E%3Ccircle cx='7.1' cy='26.9' r='2.5' fill='%23fff'/%3E%3Ccircle cx='11.1' cy='22.9' r='2.5' fill='%23fff'/%3E%3Ccircle cx='15.0' cy='19.0' r='2.5' fill='%23fff'/%3E%3Ccircle cx='19.0' cy='15.0' r='2.5' fill='%23fff'/%3E%3Ccircle cx='22.9' cy='11.1' r='2.5' fill='%23fff'/%3E%3Ccircle cx='26.9' cy='7.1' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=c02c7d3b90">
+  <link rel="stylesheet" href="style.css?v=96df2e0b4a">
   <script>
     // Before the first paint, so that the menu does not jump. Until the user decides, by the room there is.
     try { var menu = localStorage.getItem('pov.menu'); } catch (e) {}
@@ -776,19 +776,23 @@
   <dialog class="sheet" id="dlgAccount" aria-labelledby="accTitle">
     <div class="sheet-in">
       <div class="sheet-head"><h2 id="accTitle">Přihlášení a ukládání</h2><button type="button" class="ico" data-close aria-label="Zavřít"><svg><use href="#i-close"/></svg></button></div>
-      <div id="accOut">
-        <p id="accOutText">Všechno, co tu vytvoříš, je zatím jen v tomhle prohlížeči. Po přihlášení se to ukládá do databáze a najdeš to na každém počítači.</p>
-        <button type="button" class="big wide primary" id="accLogin"><svg><use href="#i-user"/></svg>Přihlásit se přes Google</button>
+      <p>Přihlášený účet: <b id="accMail"></b></p>
+      <p id="accSync" role="status"></p>
+      <div class="pair">
+        <button type="button" class="btn" id="accNow">Uložit teď</button>
+        <button type="button" class="btn ghost" id="accLogout">Odhlásit</button>
       </div>
-      <div id="accIn" hidden>
-        <p>Přihlášený účet: <b id="accMail"></b></p>
-        <p id="accSync" role="status"></p>
-        <p class="hint" id="accDenied" hidden>Tenhle účet ještě nemá v databázi povolený přístup. Jeho ID je <code id="accId"></code>. Do té doby se všechno ukládá jen v tomhle prohlížeči.</p>
-        <div class="pair">
-          <button type="button" class="btn" id="accNow">Uložit teď</button>
-          <button type="button" class="btn ghost" id="accLogout">Odhlásit</button>
-        </div>
-      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet login-gate" id="dlgGate" aria-labelledby="gateTitle">
+    <div class="sheet-in">
+      <div class="sheet-head"><h2 id="gateTitle"></h2></div>
+      <p id="gateText"></p>
+      <p class="hint" id="gateDenied" hidden>ID účtu: <code id="gateId"></code></p>
+      <button type="button" class="big wide primary" id="gateLogin"><svg><use href="#i-user"/></svg><span></span></button>
+      <button type="button" class="btn ghost wide" id="gateRetry" hidden>Zkusit znovu</button>
+      <p class="hint" id="gateError" role="alert" hidden></p>
     </div>
   </dialog>
 
@@ -812,6 +816,6 @@
       document.getElementById('edWaitText').textContent = 'Apka se nespustila: ' + (e.message || 'chyba') + '. Zkus stránku obnovit.';
     });
   </script>
-  <script type="module" src="app.js?v=13c1a40356" onerror="document.getElementById('edWaitText').textContent='Apka se nenačetla celá. Zkus stránku obnovit.'"></script>
+  <script type="module" src="app.js?v=8f6d9f610d" onerror="document.getElementById('edWaitText').textContent='Apka se nenačetla celá. Zkus stránku obnovit.'"></script>
 </body>
 </html>
