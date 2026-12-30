@@ -28,6 +28,7 @@ The site showcases personal and professional projects, tech stack, and infrastru
 - `public/CNAME` - custom domain config for GitHub Pages
 - `public/pov-tyc/` - draft landing page for the POV staff, copied from `pov-tyc/prodejni-web/` in the `halloween` repo. Edit it there.
 - `public/pov-tyc/apka/` - the POV staff web app, built from `pov-tyc/apka/` in the `halloween` repo (how: its README). Never edit it here.
+- `public/game/` - the voxel game at `/game/`, built from the `game` repo with its `pnpm publish:web`. Never edit it here.
 
 ## Key file
 

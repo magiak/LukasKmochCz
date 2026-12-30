@@ -61,6 +61,10 @@ The A records point the apex domain to GitHub's servers. The CNAME record redire
 
 `public/pov-tyc/` is served at https://lukaskmoch.cz/pov-tyc/. It is a plain static page copied from `pov-tyc/prodejni-web/` in the private `halloween` repo: edit it there and copy the files here, not the other way round. It is a draft, so it has `noindex` and nothing links to it.
 
+## Voxel game
+
+`public/game/` is served at https://lukaskmoch.cz/game/. It is the built game from the private `game` repo: change it there and publish with `pnpm publish:web`, never edit it here. It has `noindex` and nothing links to it.
+
 ## Project structure
 
 ```
