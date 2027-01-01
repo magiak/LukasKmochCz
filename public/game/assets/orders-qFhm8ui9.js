@@ -1,0 +1,1 @@
+import{Bi as e,ht as t,mt as n}from"./index-8FWIpQWn.js";var r=[...e.map(e=>({recipe:e})),...[`health`,`strength`,`fitness`,`gathering`].map(e=>({skill:e})),...n.map(e=>({spell:e})),{skill:`recovery`},...t.map(e=>({spell:e,improves:!0}))],i=(e,t=!1)=>1+r.findIndex(({recipe:n,skill:r,spell:i,improves:a=!1})=>(n?.id??r??i?.id)===e&&a===t);export{i as n,r as t};
