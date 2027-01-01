@@ -1,0 +1,1 @@
+body.menu #overlay:has(>.camera){background:0 0;align-items:flex-start}body.menu #overlay>.camera{width:min(21em,36vw)}body.menu #overlay>.camera div button{padding-inline:.6em}body.menu #overlay>.camera div button:not([data-step]){flex:1;min-width:0}body.menu #overlay>.camera b{font-size:1.05em}body.menu:has(#overlay>.camera) #crosshair{display:block}
