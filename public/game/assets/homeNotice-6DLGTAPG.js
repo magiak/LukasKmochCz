@@ -1,0 +1,1 @@
+var e=class{text=[`Tady příště vstaneš`,`když padneš, vrátíš se sem`];game=null;known=``;isNew(e,t,n){let r=t?`${t.x} ${t.y} ${t.z}`:``;return e!==this.game&&(this.game=e,this.known=r),r===this.known||r!==``&&!n?!1:(this.known=r,r!==``)}};export{e as HomeNotice};
